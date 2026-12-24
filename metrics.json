@@ -1,0 +1,134 @@
+{
+  "seed": 19,
+  "data": "Synthetic independent proposals; no real DAO data",
+  "split": {
+    "train": 1080,
+    "validation": 360,
+    "test": 360
+  },
+  "winner": "Logistic regression",
+  "model_hash": "386cf9be37801b78ea3cf4b0b253842abe8dca7fd47049ce6b36e60056f9659b",
+  "models": [
+    {
+      "name": "Baseline",
+      "parameter": "prior",
+      "accuracy": 0.5277777777777778,
+      "precision": 0.5277777777777778,
+      "recall": 1.0,
+      "f1": 0.6909090909090909,
+      "pr_auc": 0.5277777777777778,
+      "roc_auc": 0.5,
+      "f1_low": 0.6389413988657845,
+      "f1_high": 0.7346221441124781,
+      "train_s": 0.012902140000051077,
+      "predict_ms": 0.01627117500030787,
+      "size_bytes": 1794
+    },
+    {
+      "name": "Logistic regression",
+      "parameter": "0.01",
+      "accuracy": 0.8555555555555555,
+      "precision": 0.8556701030927835,
+      "recall": 0.8736842105263158,
+      "f1": 0.8645833333333334,
+      "pr_auc": 0.9529885956888423,
+      "roc_auc": 0.946625386996904,
+      "f1_low": 0.8321596079257682,
+      "f1_high": 0.898832892320985,
+      "train_s": 0.02471816599995691,
+      "predict_ms": 0.10087692777776486,
+      "size_bytes": 2007
+    },
+    {
+      "name": "Random forest",
+      "parameter": "3",
+      "accuracy": 0.8361111111111111,
+      "precision": 0.8429319371727748,
+      "recall": 0.8473684210526315,
+      "f1": 0.8451443569553806,
+      "pr_auc": 0.9257327772006775,
+      "roc_auc": 0.9176470588235294,
+      "f1_low": 0.8077669863524982,
+      "f1_high": 0.88414208894942,
+      "train_s": 0.2660396999999648,
+      "predict_ms": 0.03143157222211812,
+      "size_bytes": 47477
+    }
+  ],
+  "tuning": [
+    {
+      "model": "Baseline",
+      "parameter": "prior",
+      "validation_f1": 0.6909090909090909
+    },
+    {
+      "model": "Logistic regression",
+      "parameter": "0.01",
+      "validation_f1": 0.8670212765957447
+    },
+    {
+      "model": "Logistic regression",
+      "parameter": "0.1",
+      "validation_f1": 0.8556149732620321
+    },
+    {
+      "model": "Logistic regression",
+      "parameter": "1",
+      "validation_f1": 0.8486486486486486
+    },
+    {
+      "model": "Logistic regression",
+      "parameter": "10",
+      "validation_f1": 0.8455284552845529
+    },
+    {
+      "model": "Random forest",
+      "parameter": "3",
+      "validation_f1": 0.8632707774798928
+    },
+    {
+      "model": "Random forest",
+      "parameter": "5",
+      "validation_f1": 0.8415300546448088
+    },
+    {
+      "model": "Random forest",
+      "parameter": "8",
+      "validation_f1": 0.8540540540540541
+    },
+    {
+      "model": "Random forest",
+      "parameter": "12",
+      "validation_f1": 0.8556149732620321
+    }
+  ],
+  "importance": {
+    "completeness": 0.08380730774259237,
+    "feasibility": 0.14689595289944773,
+    "risk": 0.1649672333696359,
+    "experience": 0.044079020620956144,
+    "budget": 0.006718825576047327,
+    "category": 0.004276792249024641
+  },
+  "confusion": [
+    [
+      142,
+      28
+    ],
+    [
+      24,
+      166
+    ]
+  ],
+  "category_errors": {
+    "education": 0.13008130081300814,
+    "technology": 0.14953271028037382,
+    "community": 0.15384615384615385
+  },
+  "risk_errors": {
+    "(-1.001, 25.0]": 0.12631578947368421,
+    "(25.0, 50.0]": 0.16483516483516483,
+    "(50.0, 75.0]": 0.14285714285714285,
+    "(75.0, 100.0]": 0.12857142857142856
+  }
+}

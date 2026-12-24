@@ -1,0 +1,28 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ember-dao-ml-lab3@1.0.0 test
+> node --test test/api.test.js
+
+✔ config (87.236196ms)
+✔ metrics (11.732992ms)
+✔ status (12.834176ms)
+✔ OpenAPI (9.372119ms)
+✔ valid evidence (26.706265ms)
+✔ invalid JSON (7.855111ms)
+✔ missing raw (7.02874ms)
+✔ out-of-range risk (10.619539ms)
+✔ invalid category (9.247304ms)
+✔ original hash (8.858812ms)
+✔ tampered (3.081687ms)
+✔ invalid hash (2.659264ms)
+✔ unknown decision (16.904182ms)
+✔ invalid decision id (4.752873ms)
+✔ unknown tx (8.211465ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 870.1064

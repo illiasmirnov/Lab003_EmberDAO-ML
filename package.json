@@ -1,0 +1,32 @@
+{
+  "name": "ember-dao-ml-lab3",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "train": "python ml/train.py",
+    "compile": "hardhat compile",
+    "start": "node scripts/start.js",
+    "test": "node --test test/api.test.js",
+    "node": "hardhat node",
+    "deploy": "hardhat run scripts/deploy.js --network localhost",
+    "server": "node server.js"
+  },
+  "devDependencies": {
+    "hardhat": "2.26.3",
+    "solidity-coverage": "0.8.16",
+    "dotenv": "16.5.0",
+    "@nomicfoundation/hardhat-ethers": "3.0.8",
+    "@nomicfoundation/hardhat-chai-matchers": "2.0.8",
+    "@nomicfoundation/hardhat-verify": "2.0.14",
+    "chai": "4.5.0",
+    "solc": "0.8.24"
+  },
+  "dependencies": {
+    "express": "4.21.2",
+    "ethers": "6.13.5",
+    "multer": "2.0.2"
+  }
+}

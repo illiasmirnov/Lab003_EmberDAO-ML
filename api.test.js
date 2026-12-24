@@ -1,0 +1,20 @@
+const {test,before,after}=require('node:test'),assert=require('node:assert/strict'),{makeApp,sha}=require('../server');let server,url;
+const config={dao:'test',chainId:31337},raw=JSON.stringify({completeness:70,feasibility:80,risk:20,experience:4,budget:2000,category:'education'});
+before(async()=>{server=makeApp({manifest:config,provider:{getTransactionReceipt:async()=>null},status:()=>({last:'ok'})}).listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));url='http://127.0.0.1:'+server.address().port});
+after(()=>server.close());
+async function request(path,body){const r=await fetch(url+path,body===undefined?{}:{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});return [r.status,await r.json()]}
+test('config',async()=>assert.equal((await request('/api/config'))[1].chainId,31337));
+test('metrics',async()=>assert.equal((await request('/api/metrics'))[1].models.length,3));
+test('status',async()=>assert.equal((await request('/api/status'))[1].last,'ok'));
+test('OpenAPI',async()=>assert.equal((await request('/api/openapi'))[1].openapi,'3.0.3'));
+test('valid evidence',async()=>assert.deepEqual(await request('/api/evidence',{raw}),[200,{hash:sha(raw)}]));
+test('invalid JSON',async()=>assert.equal((await request('/api/evidence',{raw:'{'}))[0],400));
+test('missing raw',async()=>assert.equal((await request('/api/evidence',{}))[0],400));
+test('out-of-range risk',async()=>assert.equal((await request('/api/evidence',{raw:raw.replace('"risk":20','"risk":120')}))[0],400));
+test('invalid category',async()=>assert.equal((await request('/api/evidence',{raw:raw.replace('education','other')}))[0],400));
+test('original hash',async()=>assert.equal((await request('/api/verify',{raw,hash:sha(raw)}))[1].valid,true));
+test('tampered',async()=>assert.equal((await request('/api/verify',{raw:raw+' ',hash:sha(raw)}))[1].valid,false));
+test('invalid hash',async()=>assert.equal((await request('/api/verify',{raw,hash:'x'}))[0],400));
+test('unknown decision',async()=>assert.equal((await request('/api/decision/999'))[0],404));
+test('invalid decision id',async()=>assert.equal((await request('/api/decision/bad'))[0],400));
+test('unknown tx',async()=>assert.equal((await request('/api/tx/'+sha('missing')))[0],404));

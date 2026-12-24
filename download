@@ -1,0 +1,10 @@
+node_modules/
+artifacts/
+cache/
+deployments/
+.env
+data/0x*.json
+data/decision-*.json
+data/oracle.log
+__pycache__/
+.venv/
